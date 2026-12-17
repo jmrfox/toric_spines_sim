@@ -204,6 +204,23 @@ class TestMakeDefaultParameterBank:
         pset = parameter_bank.sample()
         assert pset["tau_m_ms"] == get_tau_m(pset)
 
+    def test_only_labels_flags_and_seed_are_integers(self):
+        """Physical quantities must be float-typed: jscip ints refuse fractions."""
+        from toric_spines_sim.simulation import make_icx_parameter_bank
+
+        for bank in (make_default_parameter_bank(), make_icx_parameter_bank("in_vivo")):
+            ints = {
+                name
+                for name, param in bank.parameters.items()
+                if getattr(param, "param_type", None) == "int"
+            }
+            assert ints == {"seed", "spine_tag", "sink_tag", "sink_tip_tag", "sink_lumped"}
+
+    def test_resistivity_accepts_fractional_value(self):
+        bank = make_default_parameter_bank()
+        bank["rL_ohm_cm"].value = 150.7
+        assert bank.sample()["rL_ohm_cm"] == 150.7
+
 
 class TestIcxParameterBanks:
     """Sampled values for the in-vitro and in-vivo ICx banks."""
