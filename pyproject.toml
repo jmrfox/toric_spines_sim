@@ -36,7 +36,7 @@ build-backend = "hatchling.build"
 packages = ["toric_spines_sim"]
 
 [tool.uv.sources]
-jscip = { git = "https://github.com/jmrfox/jscip.git" }
+jscip = { git = "https://github.com/jmrfox/jscip.git", tag = "v0.2.0" }
 swctools = { git = "https://github.com/jmrfox/swctools.git" }
 neurosignature = { git = "https://github.com/jmrfox/neurosignature.git" }
 pymcfs = { git = "https://github.com/jmrfox/pymcfs.git", branch = "release" }
