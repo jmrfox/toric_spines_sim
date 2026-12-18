@@ -55,7 +55,11 @@ leak_on = True
 if leak_on:
     parameter_bank["pas_leak_g_S_per_cm2"].value = 0.001
 else:
-    parameter_bank["pas_leak_g_S_per_cm2"].value = 0.0
+    # 0.0 is outside the bank's range and is rejected; use the range minimum
+    # (1e-6 S/cm^2). With cm = 2 uF/cm^2 that is tau_m = cm/g ~ 2 s, as long
+    # as the 2 s run, so the leak is effectively off.
+    leak = parameter_bank["pas_leak_g_S_per_cm2"]
+    leak.value = leak.range[0]
 # synapse parameters
 parameter_bank["ampa_gmax_uS"].value = 0.1
 parameter_bank["ampa_tau_ms"].value = 2.0
